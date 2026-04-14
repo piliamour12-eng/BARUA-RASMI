@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Utungaji wa Barua Rasmi | Mwongozo Kamili wa Barua za Kiofisi</title>
+    <meta name="description" content="Jifunze utungaji sahihi wa barua rasmi: muundo, sehemu muhimu, mfano halisi, na vidokezo vya kuandika barua za kiofisi kwa Kiswahili sanifu.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Merriweather', 'Georgia', serif;
+            background: #f0f4f0;
+            color: #1e2a1e;
+            line-height: 1.55;
+            scroll-behavior: smooth;
+        }
+
+        /* Container & layout */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header styling */
+        .header {
+            background: linear-gradient(135deg, #1e4620, #2a6b2f);
+            color: white;
+            border-radius: 2rem 2rem 2rem 0;
+            padding: 2rem 2rem 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header h1::before {
+            content: "✉️";
+            font-size: 2.8rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 80%;
+            font-style: italic;
+            border-left: 4px solid #ffd966;
+            padding-left: 1rem;
+        }
+
+        /* two column layout: left content & right example */
+        .flex-main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .content-left {
+            flex: 2;
+            min-width: 260px;
+        }
+
+        .example-right {
+            flex: 1.4;
+            min-width: 300px;
+        }
+
+        /* card design */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #e2e8c3;
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            border-left: 6px solid #2a6b2f;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #1f3b1a;
+            font-weight: 600;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin: 1.2rem 0 0.6rem 0;
+            color: #2c5e2a;
+            display: inline-block;
+            border-bottom: 2px dotted #c7e0b4;
+        }
+
+        .parts-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .parts-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.8rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .parts-list li strong {
+            color: #1f5e2d;
+            background: #eef5e6;
+            padding: 0.1rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .parts-list li::before {
+            content: "📌";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1rem;
+        }
+
+        .tip-box {
+            background: #fef8e7;
+            border-left: 6px solid #f5b042;
+            padding: 1rem 1.3rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box p {
+            margin: 0;
+        }
+
+        /* letter example styling */
+        .letter-preview {
+            background: #fefef7;
+            border-radius: 1.2rem;
+            padding: 1.8rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 1px solid #cfdfb4;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+        }
+
+        .letter-header {
+            text-align: center;
+            border-bottom: 2px solid #b9cf8a;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .letter-header h4 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .letter-content p {
+            margin: 0.7rem 0;
+            line-height: 1.5;
+        }
+
+        .letter-sender, .letter-receiver, .letter-date, .letter-subject {
+            margin: 0.5rem 0;
+        }
+
+        .letter-signature {
+            margin-top: 1.8rem;
+            border-top: 1px dashed #aaa;
+            padding-top: 1rem;
+        }
+
+        .badge {
+            background: #d9e6c3;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.7rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #c0dd9e, transparent);
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            background: #e2e8cf;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            color: #2c4827;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                padding: 1rem;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .header p {
+                max-width: 100%;
+            }
+            .card {
+                padding: 1.2rem;
+            }
+        }
+
+        button.copy-btn {
+            background: #2a6b2f;
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        button.copy-btn:hover {
+            background: #1d4e21;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Utungaji wa Barua Rasmi</h1>
+        <p>Mwongozo kamili wa muundo, sehemu muhimu, na mifano halisi ya barua za kiofisi kwa Kiswahili sanifu.</p>
+    </div>
+
+    <div class="flex-main">
+        <!-- SECTIONS ZA MAELEZO (LEFT) -->
+        <div class="content-left">
+            <div class="card">
+                <h2>🔖 Muundo wa Barua Rasmi</h2>
+                <p>Barua rasmi (au barua ya kiofisi) hutumika katika mazingira rasmi kama vile serikali, shule, makampuni, na taasisi. Muundo wake ni sanifu na unapaswa kufuata mpangilio ulio thabiti ili kuwasilisha ujumbe kwa heshima na usahihi.</p>
+                <ul class="parts-list">
+                    <li><strong>Anuani ya mtumaji (Anwani ya mwandishi)</strong> – Inajumlisha mtaa, jiji, na msimbo wa posta. Haiingizi jina.</li>
+                    <li><strong>Tarehe</strong> – Tarehe ya kuandika barua. Huandikwa upande wa kulia au kushoto kulingana na mtindo.</li>
+                    <li><strong>Anuani ya mpokeaji (Anwani ya mwendwa)</strong> – Jina la mpokeaji, cheo chake, na anwani kamili ya taasisi.</li>
+                    <li><strong>Salamu rasmi / Mabtizo</strong> – Kwa mfano: <em>Yah. Mheshimiwa Mkurugenzi,</em> au <em>Ndugu ... ,</em></li>
+                    <li><strong>Kichwa cha habari (Mada)</strong> – Ufupisho wa mada kuu ya barua. Mara nyingi huandikwa kwa herufi kubwa au kwa mkazo.</li>
+                    <li><strong>Utangulizi (Utangulizi wa barua)</strong> – Kusudi la barua na sababu ya kuandika.</li>
+                    <li><strong>Mwili wa barua</strong> – Maelezo ya kina, hoja, maombi au taarifa. Aya fupi, lugha rasmi, na heshima.</li>
+                    <li><strong>Hitimisho</strong> – Muhtasari, matumaini, au hatua za kufuata. Kwa kawaida: <em>Natanguliza shukrani zangu za dhati.</em></li>
+                    <li><strong>Kitiaji / Salamu za mwisho</strong> – <em>Wako mtiifu,</em> au <em>Nakutakia mema,</em> kwa kuzingatia uhusiano.</li>
+                    <li><strong>Sahihi na jina kamili</strong> – Sahihi ya mwandishi, kisha jina lake kamili na cheo (kama inafaa).</li>
+                </ul>
+                <div class="tip-box">
+                    <p>💡 <strong>Kidokezo muhimu:</strong> Barua rasmi lazima iwe bila makosa ya kisarufi, itumie lugha heshima (heshima kwa cheo), na iwe fupi yenye hoja zenye mpangilio. Epuka misimu au usemi wa kawaida.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>✍️ Kanuni za Lugha na Mtindo</h2>
+                <p>Katika utungaji wa barua rasmi, ni muhimu kuzingatia kanuni zifuatazo:</p>
+                <ul style="margin-left: 1.8rem; margin-top: 0.8rem;">
+                    <li>✅ Matumizi ya <strong>viambishi vya heshima</strong> kama “Mheshimiwa”, “Ndugu”, “Bibi/Bwana” kulingana na cheo.</li>
+                    <li>✅ Sentensi fupi na zenye mantiki; epuka urudiaji wa maneno.</li>
+                    <li>✅ Tumia <strong>wakati uliopo au uliopita</strong> kulingana na muktadha, lakini kwa usahihi wa kisarufi.</li>
+                    <li>✅ Andika kwa herufi kubwa na ndogo kwa usahihi (Anwani, majina, mada).</li>
+                    <li>✅ Hakikisha barua ina <strong>muundo thabiti wa aya</strong> – kila wazo kuwa aya tofauti.</li>
+                </ul>
+                <div class="tip-box">
+                    <p>📌 <strong>Umbali na mpangilio:</strong> Acha ufa kati ya anwani, tarehe, na salamu. Pia acha mstari kati ya mada na utangulizi. Hii huongeza usomaji.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Mambo ya Kuepukwa</h2>
+                <ul style="margin-left: 1.8rem;">
+                    <li>❌ Kukosa anwani ya mtumaji au tarehe – barua inaonekana isiyo rasmi.</li>
+                    <li>❌ Matumizi ya lugha ya mitaani au vifupisho visivyo rasmi (k.m. "nimek", "sawa").</li>
+                    <li>❌ Kuandika jina la mwandishi kabla ya sahihi au kutumia jina la utani.</li>
+                    <li>❌ Kutoa taarifa nyingi ambazo si za mada; barua rasmi iwe kwa lengo maalum.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MWANZO WA SEHEMU YA MFANO (RIGHT) -->
+        <div class="example-right">
+            <div class="card" style="background: #fbfef5;">
+                <h2>📄 Mfano Halisi wa Barua Rasmi</h2>
+                <div class="letter-preview" id="letterExample">
+                    <div class="letter-header">
+                        <h4>BARUA RASMI – SAMPLE</h4>
+                    </div>
+                    <div class="letter-content">
+                        <div class="letter-sender">
+                            <strong>Anwani ya Mtumaji:</strong><br>
+                            S.L.P 234,<br>
+                            Manispaa ya Ilala,<br>
+                            Dar es Salaam.
+                        </div>
+                        <div class="letter-date">
+                            <strong>Tarehe:</strong> 14 Aprili, 2026
+                        </div>
+                        <div class="letter-receiver">
+                            <strong>Anwani ya Mpokeaji:</strong><br>
+                            Mkurugenzi Mtendaji,<br>
+                            Wakala wa Usimamizi wa Mazingira,<br>
+                            S.L.P 567, Dar es Salaam.
+                        </div>
+                        <div class="letter-subject">
+                            <strong><u>MADA: OMBI LA RUHUSA YA KUFANYA UTAFITI KUHUSU MISITU</u></strong>
+                        </div>
+                        <p><strong>Salamu:</strong> <em>Yah. Mheshimiwa Mkurugenzi,</em></p>
+                        <p><strong>Utangulizi:</strong> Mimi ni mtafiti kutoka Chuo Kikuu cha Dodoma, ninapoandika barua hii kwa unyenyekevu kuomba ruhusa ya kufanya utafiti kuhusu uhifadhi wa misitu katika wilaya ya Kilombero kwa kipindi cha Mei hadi Agosti 2026.</p>
+                        <p><strong>Mwili wa barua:</strong> Utafiti huu utasaidia kukusanya data muhimu juu ya athari za ukataji miti haramu na mapendekezo ya mikakati endelevu. Tumeomba ushirikiano na viongozi wa mitaa, na tunahitaji kibali chako rasmi ili kuendelea. Tunatarajia kutoa ripoti ya mwisho itakayowasilishwa kwa wizara husika. Utafiti huo hautaleta gharama kwa taasisi yako, na tutatoa nakala ya matokeo kwa ofisi yako.</p>
+                        <p><strong>Hitimisho:</strong> Ninatumai ombi langu litakubaliwa kwa dhati. Nitashukuru kwa ushirikiano wako na mwongozo wowote utakaotolewa.</p>
+                        <p><strong>Kitiaji:</strong> <em>Ninatuma salamu za heshima,</em></p>
+                        <div class="letter-signature">
+                            Wako mtiifu,<br>
+                            <u>Dkt. Asha Mohamed</u><br>
+                            (Mkurugenzi wa Utafiti – Idara ya Mazingira)<br>
+                            Simu: 0754 123 456 | Barua pepe: asha.m@chuo.ac.tz
+                        </div>
+                    </div>
+                </div>
+                <button class="copy-btn" id="copyLetterBtn">📋 Nakili mfano huu</button>
+                <p style="font-size: 0.75rem; margin-top: 0.6rem; color: #4b6b3b;">*Bonyeza kitufe cha kunakili ili kutumia muundo huu kwenye barua yako.</p>
+            </div>
+
+            <div class="card">
+                <h3>📌 Muundo mfupi wa viungo</h3>
+                <div style="background: #eef3e5; border-radius: 1rem; padding: 1rem;">
+                    <p><strong>➤ Salamu rasmi za kawaida:</strong></p>
+                    <ul style="margin-left: 1.2rem;">
+                        <li><em>Yah. Mheshimiwa ... ,</em></li>
+                        <li><em>Ndugu Mwalimu ... ,</em></li>
+                        <li><em>Bibi/Bwana Mkurugenzi,</em></li>
+                        <li><em>Kwa heshima na staha,</em></li>
+                    </ul>
+                    <p><strong>➤ Maneno ya hitimisho:</strong> <em>Natanguliza shukrani zangu za dhati / Nakuomba upokee salamu zangu / Natumai kukujibu.</em></p>
+                    <p><strong>➤ Kitiaji rasmi:</strong> <em>Wako mtiifu, / Nitia sahihi, / Wako katika utumishi.</em></p>
+                </div>
+                <hr>
+                <div>
+                    <h3>✅ Angalia kabla ya kutuma</h3>
+                    <ul style="margin-left: 1rem;">
+                        <li>Je, nimeweka anwani zote mbili (mtumaji na mpokeaji)?</li>
+                        <li>Je, tarehe ni sahihi na imeandikwa kwa maneno au namba sanifu?</li>
+                        <li>Je, nimetumia salamu inayolingana na cheo cha mpokeaji?</li>
+                        <li>Je, mada inaelezea wazi lengo la barua?</li>
+                        <li>Je, sahihi yangu iko na jina kamili?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📖 Vielelezo vya sentensi rasmi</h3>
+                <p>🔹 <em>“Ninapenda kukujulisha kuwa mkutano wa wadau umepangwa tarehe 20 Mei, 2026.”</em></p>
+                <p>🔹 <em>“Tunaomba radhi kwa usumbufu wowote unaosababishwa na ucheleweshaji huu.”</em></p>
+                <p>🔹 <em>“Ninathibitisha kupokea barua yako ya tarehe 3 Aprili, 2026 yenye mada ‘Mafunzo ya Uongozi’.”</em></p>
+                <p>🔹 <em>“Tunakaribisha ushirikiano wako na kutarajia majibu yako kabla ya tarehe 30.”</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Mwongozo wa Utungaji wa Barua Rasmi | Toleo la Kiswahili Sanifu | Maandalizi kwa ajili ya wanafunzi, watumishi na wapenda lugha</p>
+        <p style="margin-top: 0.5rem;">✍️ Kumbuka: Barua rasmi huakisi utu wako na taasisi yako – andika kwa usahihi na heshima.</p>
+    </div>
+</div>
+
+<script>
+    // Function to copy the letter content to clipboard (clean format)
+    const copyBtn = document.getElementById('copyLetterBtn');
+    const letterExampleDiv = document.getElementById('letterExample');
+
+    copyBtn.addEventListener('click', () => {
+        // Extract text content from the letter preview while preserving readability and layout.
+        // We'll capture a nicely formatted plain text version.
+        const sender = document.querySelector('.letter-sender')?.innerText || '';
+        const date = document.querySelector('.letter-date')?.innerText || '';
+        const receiver = document.querySelector('.letter-receiver')?.innerText || '';
+        const subject = document.querySelector('.letter-subject')?.innerText || '';
+        
+        // Get all paragraph texts inside .letter-content after subject
+        const paragraphs = document.querySelectorAll('.letter-content p');
+        let bodyText = '';
+        paragraphs.forEach(p => {
+            bodyText += p.innerText + '\n\n';
+        });
+        
+        const signatureText = document.querySelector('.letter-signature')?.innerText || '';
+        
+        // Build a clean plain text representation of the letter
+        const fullLetter = `
+${sender.trim()}
+
+${date.trim()}
+
+${receiver.trim()}
+
+${subject.trim()}
+
+${bodyText.trim()}
+
+${signatureText.trim()}
+        `;
+        
+        // Alternative more precise extraction: combine inner text of letterContent but preserve lines
+        // For robust copy we use structured content
+        let structured = '';
+        // Sender
+        const senderElem = document.querySelector('.letter-sender');
+        if(senderElem) structured += senderElem.innerText + '\n\n';
+        const dateElem = document.querySelector('.letter-date');
+        if(dateElem) structured += dateElem.innerText + '\n\n';
+        const receiverElem = document.querySelector('.letter-receiver');
+        if(receiverElem) structured += receiverElem.innerText + '\n\n';
+        const subjectElem = document.querySelector('.letter-subject');
+        if(subjectElem) structured += subjectElem.innerText + '\n\n';
+        const salutationElem = document.querySelector('.letter-content p strong')?.parentElement;
+        // get all paragraphs inside letter-content except maybe some? but we get exactly
+        const allParagraphs = document.querySelectorAll('.letter-content p');
+        allParagraphs.forEach(p => {
+            structured += p.innerText + '\n\n';
+        });
+        const signatureDiv = document.querySelector('.letter-signature');
+        if(signatureDiv) structured += signatureDiv.innerText;
+        
+        // Copy to clipboard
+        navigator.clipboard.writeText(structured).then(() => {
+            // Provide temporary feedback
+            const originalText = copyBtn.innerText;
+            copyBtn.innerText = "✅ Ime nakiliwa!";
+            copyBtn.style.backgroundColor = "#1f6d2b";
+            setTimeout(() => {
+                copyBtn.innerText = originalText;
+                copyBtn.style.backgroundColor = "#2a6b2f";
+            }, 2000);
+        }).catch(err => {
+            alert("Tafadhali nakili kwa mkono: hakuna ruhusa ya clipboard.");
+            console.error("Error copying: ", err);
+        });
+    });
+</script>
+</body>
+</html>
